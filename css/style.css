@@ -1,0 +1,48 @@
+/* Custom light/dark tweaks without Tailwind build step */
+:root { --line-color: rgba(100,116,139,0.25); }
+.dark { --line-color: rgba(148,163,184,0.25); }
+.prose mark {
+  background: transparent;
+  color: inherit;
+}
+
+.word-char { color: #64748b; }
+.dark .word-char { color: #94a3b8; }
+
+.word-char.correct { color: #0f172a; }
+.dark .word-char.correct { color: #f1f5f9; }
+
+.word-char.incorrect {
+  color: #dc2626; /* red-600 */
+  text-decoration: underline;
+}
+.dark .word-char.incorrect { color: #f87171; /* red-400 */ }
+
+.word-char.current {
+  border-bottom: 3px solid #0284c7; /* sky-600 */
+  animation: caret-blink 1s steps(2, jump-none) infinite;
+}
+.dark .word-char.current { border-bottom-color: #38bdf8; /* sky-400 */ }
+
+/* Optional lined background handled via JS to match line-height */
+#textWrapper.lined {
+  background-repeat: repeat;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+/* Tap target sizing on mobile */
+button { min-height: 44px; min-width: 44px; }
+
+@keyframes caret-blink {
+  0%, 49% { border-bottom-color: currentColor; opacity: 1; }
+  50%, 100% { opacity: 0.35; }
+}
+
+
